@@ -1,0 +1,605 @@
+/* Auth — Neural Flow Light Theme */
+#neuralCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+/* Moon */
+.moon {
+    position: fixed; top: 60px; right: 80px; z-index: 5; pointer-events: none;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffef5 0%, #f5f0d0 40%, #e8dca0 100%);
+    box-shadow: 0 0 40px rgba(255,250,230,.4), 0 0 100px rgba(255,245,210,.2), 0 0 200px rgba(255,240,200,.1);
+    animation: moonGlow 4s ease-in-out infinite;
+}
+.moon::after {
+    content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: rgba(220,210,170,.5); top: 15px; right: 18px;
+}
+.moon::before {
+    content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(210,200,160,.4); bottom: 20px; left: 22px;
+}
+@keyframes moonGlow {
+    0%, 100% { box-shadow: 0 0 40px rgba(255,250,230,.4), 0 0 100px rgba(255,245,210,.2), 0 0 200px rgba(255,240,200,.1); }
+    50% { box-shadow: 0 0 60px rgba(255,250,230,.5), 0 0 130px rgba(255,245,210,.3), 0 0 240px rgba(255,240,200,.15); }
+}
+.auth-page {
+    background: transparent; color: #e0e0e0;
+    font-family: -apple-system, "PingFang SC", sans-serif;
+    height: 100vh; width: 100vw; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; position: relative;
+}
+.auth-page * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+.auth-vignette { display: none; }
+
+/* Card */
+.auth-container {
+    position: relative; z-index: 10; width: 400px; max-width: 90vw;
+    padding: 44px 40px 40px;
+    background: rgba(10,10,10,.82);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 20px;
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 0 60px rgba(0,0,0,.3), 0 0 0 1px rgba(255,255,255,.03) inset;
+    animation: cardIn .4s ease;
+    overflow: hidden;
+}
+/* Starry dots on card — 35 dots + breathing */
+.auth-container::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+        radial-gradient(1.5px 1.5px at 5% 8%, rgba(255,255,255,.85), transparent),
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.6), transparent),
+        radial-gradient(2px 2px at 22% 5%, rgba(255,255,255,.9), transparent),
+        radial-gradient(1px 1px at 30% 14%, rgba(255,255,255,.55), transparent),
+        radial-gradient(1.5px 1.5px at 38% 8%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 48% 16%, rgba(255,255,255,.6), transparent),
+        radial-gradient(2px 2px at 55% 6%, rgba(255,255,255,.85), transparent),
+        radial-gradient(1px 1px at 62% 19%, rgba(255,255,255,.5), transparent),
+        radial-gradient(1.5px 1.5px at 72% 10%, rgba(255,255,255,.75), transparent),
+        radial-gradient(1px 1px at 80% 22%, rgba(255,255,255,.55), transparent),
+        radial-gradient(2px 2px at 88% 8%, rgba(255,255,255,.8), transparent),
+        radial-gradient(1px 1px at 95% 18%, rgba(255,255,255,.5), transparent),
+        radial-gradient(1.5px 1.5px at 8% 32%, rgba(255,255,255,.65), transparent),
+        radial-gradient(1px 1px at 18% 42%, rgba(255,255,255,.5), transparent),
+        radial-gradient(2px 2px at 28% 35%, rgba(255,255,255,.75), transparent),
+        radial-gradient(1px 1px at 42% 45%, rgba(255,255,255,.45), transparent),
+        radial-gradient(1.5px 1.5px at 52% 38%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 65% 48%, rgba(255,255,255,.5), transparent),
+        radial-gradient(2px 2px at 78% 40%, rgba(255,255,255,.75), transparent),
+        radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,.45), transparent),
+        radial-gradient(1.5px 1.5px at 15% 58%, rgba(255,255,255,.65), transparent),
+        radial-gradient(1px 1px at 35% 65%, rgba(255,255,255,.45), transparent),
+        radial-gradient(2px 2px at 50% 60%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 68% 68%, rgba(255,255,255,.4), transparent),
+        radial-gradient(1.5px 1.5px at 82% 62%, rgba(255,255,255,.65), transparent),
+        radial-gradient(1px 1px at 10% 72%, rgba(255,255,255,.45), transparent),
+        radial-gradient(2px 2px at 25% 78%, rgba(255,255,255,.65), transparent),
+        radial-gradient(1px 1px at 45% 82%, rgba(255,255,255,.4), transparent),
+        radial-gradient(1.5px 1.5px at 60% 75%, rgba(255,255,255,.6), transparent),
+        radial-gradient(1px 1px at 75% 82%, rgba(255,255,255,.4), transparent),
+        radial-gradient(2px 2px at 88% 78%, rgba(255,255,255,.65), transparent),
+        radial-gradient(1px 1px at 20% 88%, rgba(255,255,255,.35), transparent),
+        radial-gradient(1.5px 1.5px at 40% 92%, rgba(255,255,255,.55), transparent),
+        radial-gradient(1px 1px at 58% 88%, rgba(255,255,255,.35), transparent),
+        radial-gradient(2px 2px at 70% 92%, rgba(255,255,255,.6), transparent);
+    animation: starBreathe 3s ease-in-out infinite;
+}
+@keyframes starBreathe {
+    0%, 100% { opacity: .7; }
+    50% { opacity: 1; }
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+/* Card Float */
+.auth-container { animation: cardIn .4s ease, cardFloat 6s ease-in-out infinite !important; }
+@keyframes cardFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+/* Theme wipe transition */
+.theme-wipe {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999;
+    background: #080c18; pointer-events: none;
+    animation: wipeIn .4s cubic-bezier(.7,0,.3,1) forwards;
+}
+@keyframes wipeIn {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(0); }
+}
+.theme-wipe.exit { animation: wipeOut .4s cubic-bezier(.7,0,.3,1) forwards; }
+@keyframes wipeOut {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+}
+/* Border glow on card */
+.auth-container::after { content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;z-index:-1;background:linear-gradient(120deg,rgba(255,255,255,.03),rgba(255,255,255,.1),rgba(255,255,255,.03));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:borderPulse 3s ease-in-out infinite;pointer-events:none; }
+@keyframes borderPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+.auth-brand { display: none; }
+
+/* Header */
+.mercury-brand-id {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,.3); margin-bottom: 10px; display: block; font-weight: 500;
+}
+.auth-container > * { position: relative; z-index: 1; }
+.auth-container h1 {
+    font-weight: 700; font-size: 32px; line-height: 1.2; letter-spacing: -.5px;
+    margin: 0 0 36px 0; color: #e8e8f0;
+}
+.auth-tabs { display: flex; gap: 24px; margin-bottom: 30px; }
+.auth-tab {
+    font-size: 14px; color: rgba(255,255,255,.3); text-decoration: none;
+    font-weight: 500; padding-bottom: 6px; border-bottom: 2px solid transparent;
+    transition: all .2s;
+}
+.auth-tab.active { color: #fff; border-bottom-color: #fff; }
+.auth-tab:hover { color: #ccc; }
+
+/* Form */
+.auth-container .form-group { margin-bottom: 20px; }
+.auth-container label {
+    font-size: 11px !important; color: rgba(255,255,255,.35) !important;
+    font-weight: 500 !important; margin-bottom: 6px !important;
+    letter-spacing: .5px !important; text-transform: uppercase !important;
+}
+.input-icon { position: relative; }
+.input-icon svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: .2; }
+.input-icon input {
+    width: 100%; height: 48px; padding: 0 40px 0 40px !important;
+    background: rgba(255,255,255,.04) !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    border-radius: 12px !important; color: #e8e8f0 !important;
+    font-size: 14px !important; outline: none; font-weight: 400;
+    transition: all .25s ease;
+}
+.input-icon input::placeholder { color: rgba(255,255,255,.15); }
+.input-icon input:focus {
+    background: rgba(255,255,255,.06) !important;
+    border-color: rgba(255,255,255,.3) !important;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.05) !important;
+}
+
+/* Button */
+.mercury-submit-wrap { margin-top: 30px; position: relative; }
+.auth-container .btn-primary {
+    background: #fff; color: #0a0a0a; border: none; padding: 15px 20px;
+    font-size: 14px; font-weight: 600; cursor: pointer; width: 100%;
+    border-radius: 12px; height: auto; transition: all .25s;
+}
+.auth-container .btn-primary:hover { background: #e0e0e0; transform: translateY(-1px); }
+.auth-container .btn-primary:disabled { opacity: .4; cursor: not-allowed; }
+.mercury-drop { display: none; }
+
+/* Footer */
+.auth-form-footer { margin-top: 24px; text-align: center; }
+.auth-form-footer a { font-size: 13px; color: rgba(255,255,255,.25); text-decoration: none; transition: color .2s; }
+.auth-form-footer a:hover { color: #fff; }
+
+/* Error */
+.auth-container .form-error {
+    background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.15);
+    color: #fca5a5; border-radius: 10px; padding: 10px 14px; font-size: 12px; margin-bottom: 12px;
+}
+
+/* Theme switcher */
+.theme-switcher { position: fixed; top: 20px; right: 20px; z-index: 999; }
+.theme-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.1); background: rgba(15,18,30,.6);
+    color: rgba(255,255,255,.5); font-size: 16px; cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(10px);
+}
+.theme-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.theme-menu {
+    position: absolute; top: 48px; right: 0; background: rgba(18,22,38,.96);
+    border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,.5); padding: 6px 0;
+    min-width: 142px; animation: menuIn .18s ease;
+    border: 1px solid rgba(255,255,255,.06); backdrop-filter: blur(20px);
+}
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.theme-option { padding: 10px 20px; font-size: 13px; cursor: pointer; transition: all .12s; color: rgba(255,255,255,.5); }
+.theme-option:hover { background: rgba(255,255,255,.05); color: #fff; }
+
+.pwd-toggle { position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;opacity:.5;padding:6px;color:#fff;z-index:1;transition:opacity .2s; }
+.pwd-toggle:hover { opacity:.8; }
+.auth-welcome, .auth-grid, .auth-features, .auth-logo, .auth-brand-desc, .input-glow,
+.mercury-stage, .mercury-blob, .mercury-blob::after { display: none; }
+
+@media (max-width: 500px) { .auth-container { padding: 36px 28px; } .auth-container h1 { font-size: 28px; } }
+
+/* 浏览器 autofill 修复 — 防止白底白字 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #e8e8f0 !important;
+    caret-color: #e8e8f0;
+    box-shadow: 0 0 0 30px rgba(20,20,40,.95) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Legacy light login layer; the starfield layer below overrides it for /login and /register. */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(135deg, rgba(18, 128, 255, .88), rgba(64, 174, 255, .74)),
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,.36), transparent 28%),
+        #dff3ff;
+}
+#neuralCanvas { opacity: .34; }
+.moon { display: none; }
+.auth-page {
+    color: #152033;
+    padding: 22px;
+}
+.auth-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(transparent 31px, rgba(255,255,255,.18) 32px),
+        linear-gradient(90deg, transparent 31px, rgba(255,255,255,.18) 32px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), transparent 72%);
+}
+.auth-container {
+    width: 430px;
+    max-width: min(430px, calc(100vw - 32px));
+    padding: 42px 42px 36px;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(255,255,255,.86);
+    border-radius: 8px;
+    color: #152033;
+    box-shadow: 0 24px 70px rgba(18, 94, 166, .28), 0 1px 0 rgba(255,255,255,.8) inset;
+}
+.auth-container::before {
+    display: none;
+}
+.auth-container::after {
+    display: none;
+}
+.mercury-brand-id {
+    color: #1683d8;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+}
+.auth-container h1 {
+    color: #1f2d3d;
+    font-size: 28px;
+    margin-bottom: 28px;
+    letter-spacing: 0;
+}
+.auth-tabs {
+    gap: 8px;
+    padding: 4px;
+    margin-bottom: 24px;
+    background: #eef7ff;
+    border-radius: 8px;
+}
+.auth-tab {
+    flex: 1;
+    text-align: center;
+    color: #5f7185;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 10px;
+    font-weight: 700;
+}
+.auth-tab.active {
+    color: #0b74d1;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(30, 126, 210, .14);
+}
+.auth-tab:hover { color: #0b74d1; }
+.auth-container label {
+    color: #607082 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-size: 13px !important;
+}
+.input-icon input {
+    height: 46px;
+    color: #1f2d3d !important;
+    background: #f7fbff !important;
+    border: 1px solid #d7e5f2 !important;
+    border-radius: 6px !important;
+    padding-left: 40px !important;
+}
+.input-icon input::placeholder { color: #9aabba; }
+.input-icon input:focus {
+    background: #fff !important;
+    border-color: #12a0ff !important;
+    box-shadow: 0 0 0 3px rgba(18,160,255,.14) !important;
+}
+.input-icon svg { color: #6fa8d8; opacity: .72; }
+.pwd-toggle { color: #3489c8 !important; }
+.auth-container .btn-primary {
+    height: 46px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #27b4ff 0%, #0b87e8 100%);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(10, 132, 232, .24);
+}
+.auth-container .btn-primary:hover {
+    background: linear-gradient(180deg, #34bdff 0%, #087bd8 100%);
+}
+.auth-form-footer a {
+    color: #2384d7;
+    font-weight: 600;
+}
+.auth-container .form-error {
+    background: #fff2f2;
+    border-color: #ffd4d4;
+    color: #d83b36;
+}
+.auth-container .form-success {
+    background: #edf9f1;
+    border: 1px solid #ccefd6;
+    color: #16883d;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+.back-home, .theme-btn {
+    background: rgba(255,255,255,.82);
+    color: #166eaa;
+    border-color: rgba(255,255,255,.8);
+}
+.theme-menu {
+    background: rgba(255,255,255,.96);
+    border-color: rgba(22, 126, 210, .12);
+}
+.theme-option { color: #466176; }
+.theme-option:hover {
+    color: #0b74d1;
+    background: #eef7ff;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #1f2d3d !important;
+    caret-color: #1f2d3d;
+    box-shadow: 0 0 0 30px #f7fbff inset !important;
+}
+
+@media (max-width: 500px) {
+    .auth-container {
+        padding: 34px 24px 30px;
+    }
+}
+
+/* Starfield restoration — keep the default login theme genuinely starry */
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(90, 150, 255, .18), transparent 26%),
+        radial-gradient(circle at 76% 18%, rgba(188, 126, 255, .16), transparent 25%),
+        radial-gradient(circle at 58% 82%, rgba(58, 216, 255, .12), transparent 30%),
+        linear-gradient(135deg, #020611 0%, #071226 48%, #030712 100%);
+}
+#neuralCanvas {
+    opacity: 1;
+    filter: saturate(1.08) contrast(1.06);
+}
+.moon {
+    display: block;
+    top: 58px;
+    right: clamp(28px, 8vw, 104px);
+    width: 92px;
+    height: 92px;
+    opacity: .86;
+    mix-blend-mode: screen;
+}
+.auth-page {
+    color: #eef6ff;
+    padding: 24px;
+}
+.auth-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 42%, transparent 0%, transparent 38%, rgba(0,0,0,.34) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.04) 0%, rgba(0,0,0,.28) 100%);
+    mask-image: none;
+}
+.auth-page::after {
+    content: "";
+    position: fixed;
+    inset: auto -10% 0 -10%;
+    height: 42vh;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(36, 128, 255, .22), transparent 64%),
+        linear-gradient(180deg, transparent, rgba(2, 6, 17, .66));
+}
+.auth-container {
+    width: 420px;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 42px 40px 36px;
+    color: #eef6ff;
+    background: linear-gradient(180deg, rgba(8, 18, 36, .76), rgba(5, 11, 24, .72));
+    border: 1px solid rgba(156, 202, 255, .22);
+    border-radius: 18px;
+    box-shadow:
+        0 26px 80px rgba(0, 0, 0, .5),
+        0 0 0 1px rgba(255,255,255,.04) inset,
+        0 0 46px rgba(70, 138, 255, .12);
+    backdrop-filter: blur(22px) saturate(1.2);
+    -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
+.auth-container::before {
+    display: block;
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1.4px 1.4px at 12% 18%, rgba(255,255,255,.92), transparent),
+        radial-gradient(1px 1px at 28% 9%, rgba(170,210,255,.82), transparent),
+        radial-gradient(1.8px 1.8px at 72% 14%, rgba(255,255,255,.88), transparent),
+        radial-gradient(1px 1px at 88% 31%, rgba(209,229,255,.72), transparent),
+        radial-gradient(1.5px 1.5px at 18% 72%, rgba(255,255,255,.78), transparent),
+        radial-gradient(1px 1px at 42% 84%, rgba(150,202,255,.7), transparent),
+        radial-gradient(1.8px 1.8px at 80% 78%, rgba(255,246,218,.78), transparent);
+    opacity: .56;
+    animation: starBreathe 3.8s ease-in-out infinite;
+}
+.auth-container::after {
+    display: block;
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 18px;
+    background:
+        linear-gradient(120deg, rgba(255,255,255,.2), transparent 28%, rgba(96, 176, 255, .18) 58%, transparent);
+    opacity: .5;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    padding: 1px;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+.mercury-brand-id {
+    color: #8fc9ff;
+    letter-spacing: 2.6px;
+    font-weight: 700;
+}
+.auth-container h1 {
+    color: #f6fbff;
+    font-size: 30px;
+    line-height: 1.22;
+    margin-bottom: 30px;
+    letter-spacing: 0;
+    text-shadow: 0 0 28px rgba(112, 184, 255, .24);
+}
+.auth-tabs {
+    gap: 8px;
+    padding: 4px;
+    margin-bottom: 26px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+}
+.auth-tab {
+    flex: 1;
+    text-align: center;
+    color: rgba(219, 237, 255, .56);
+    border: 0;
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-weight: 700;
+}
+.auth-tab.active {
+    color: #f8fcff;
+    background: rgba(103, 177, 255, .2);
+    box-shadow: 0 0 18px rgba(65, 151, 255, .16), 0 1px 0 rgba(255,255,255,.08) inset;
+}
+.auth-tab:hover {
+    color: #fff;
+}
+.auth-container label {
+    color: rgba(218, 237, 255, .68) !important;
+    letter-spacing: .5px !important;
+    text-transform: uppercase !important;
+    font-size: 11px !important;
+}
+.input-icon input {
+    height: 48px;
+    color: #f4faff !important;
+    background: rgba(255,255,255,.055) !important;
+    border: 1px solid rgba(164, 209, 255, .18) !important;
+    border-radius: 12px !important;
+    padding-left: 40px !important;
+}
+.input-icon input::placeholder {
+    color: rgba(210, 231, 255, .34);
+}
+.input-icon input:focus {
+    background: rgba(255,255,255,.085) !important;
+    border-color: rgba(129, 200, 255, .62) !important;
+    box-shadow: 0 0 0 3px rgba(72, 166, 255, .16), 0 0 24px rgba(72, 166, 255, .1) !important;
+}
+.input-icon svg {
+    color: #9fd0ff;
+    opacity: .64;
+}
+.pwd-toggle {
+    color: #b8ddff !important;
+}
+.auth-container .btn-primary {
+    height: 48px;
+    border-radius: 12px;
+    color: #f9fdff;
+    background: linear-gradient(135deg, #1ea7ff 0%, #5a65ff 100%);
+    box-shadow: 0 12px 30px rgba(49, 132, 255, .32), 0 0 28px rgba(101, 102, 255, .16);
+}
+.auth-container .btn-primary:hover {
+    background: linear-gradient(135deg, #37b4ff 0%, #6973ff 100%);
+    box-shadow: 0 16px 38px rgba(49, 132, 255, .4), 0 0 34px rgba(101, 102, 255, .22);
+}
+.auth-form-footer a {
+    color: rgba(164, 212, 255, .78);
+    font-weight: 600;
+}
+.auth-form-footer a:hover {
+    color: #fff;
+}
+.auth-container .form-error {
+    background: rgba(255, 79, 92, .13);
+    border-color: rgba(255, 113, 126, .24);
+    color: #ffb4bd;
+}
+.auth-container .form-success {
+    background: rgba(48, 213, 141, .12);
+    border-color: rgba(77, 226, 158, .26);
+    color: #9af0c8;
+}
+.back-home, .theme-btn {
+    background: rgba(6, 16, 34, .54);
+    color: rgba(220, 239, 255, .76);
+    border-color: rgba(164, 209, 255, .16);
+    backdrop-filter: blur(16px);
+}
+.back-home:hover, .theme-btn:hover {
+    color: #fff;
+    background: rgba(34, 90, 150, .36);
+}
+.theme-menu {
+    background: rgba(8, 18, 36, .9);
+    border-color: rgba(164, 209, 255, .14);
+}
+.theme-option {
+    color: rgba(219, 237, 255, .68);
+}
+.theme-option:hover {
+    color: #fff;
+    background: rgba(80, 158, 255, .16);
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f4faff !important;
+    caret-color: #f4faff;
+    box-shadow: 0 0 0 30px rgba(12, 24, 46, .96) inset !important;
+}
+
+@media (max-width: 620px) {
+    .moon {
+        width: 68px;
+        height: 68px;
+        top: 76px;
+        right: 22px;
+        opacity: .54;
+    }
+    .auth-container {
+        padding: 36px 26px 30px;
+        border-radius: 16px;
+    }
+    .auth-container h1 {
+        font-size: 26px;
+    }
+}

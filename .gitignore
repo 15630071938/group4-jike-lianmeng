@@ -1,0 +1,32 @@
+# Python 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# PyCharm 配置
+.idea/
+
+# 工具配置
+.agents/
+
+# 环境变量和密钥
+.env
+.env.*
+
+# 本地数据库
+*.db
+
+# 用户上传的数据
+uploads/
+
+# 备份文件夹
+frontend-backup-*/
+
+# 系统临时文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,153 @@
+/* Auth Pages — Apple-Inspired */
+.auth-page {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #fff; padding: 32px;
+    font-family: -apple-system, "PingFang SC", "SF Pro Display", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+.auth-container {
+    width: 800px; max-width: 100%; min-height: 500px;
+    background: rgba(255,255,255,.72); backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 28px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 32px rgba(0,0,0,.04),
+                0 0 0 .5px rgba(0,0,0,.06);
+    display: flex; overflow: hidden;
+    animation: cardIn .6s cubic-bezier(.25,.1,.25,1);
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(16px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Left panel */
+.auth-brand {
+    width: 44%; background: linear-gradient(180deg, #f8f8fc 0%, #f2f2f8 100%);
+    display: flex; align-items: center; justify-content: center; padding: 56px 44px;
+    position: relative;
+}
+.auth-brand::after {
+    content: ""; position: absolute; top: 48px; right: 48px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,122,255,.06) 0%, transparent 70%);
+}
+.auth-brand-inner { position: relative; z-index: 1; max-width: 260px; }
+.auth-logo {
+    width: 48px; height: 48px; margin-bottom: 28px;
+    background: linear-gradient(135deg, #007aff, #5856d6);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,122,255,.2);
+    transition: transform .3s ease;
+}
+.auth-logo:hover { transform: scale(1.05); }
+.auth-logo svg { width: 22px; height: 22px; }
+.auth-brand h2 { font-size: 26px; font-weight: 700; color: #1d1d1f; margin-bottom: 8px; letter-spacing: -.3px; }
+.auth-brand-desc { font-size: 15px; color: #86868b; line-height: 1.5; margin-bottom: 40px; font-weight: 400; }
+.auth-features { display: flex; flex-direction: column; gap: 14px; }
+.auth-feat {
+    display: flex; align-items: center; gap: 10px; font-size: 13px; color: #6e6e73;
+    font-weight: 450; transition: color .2s;
+}
+.auth-feat:hover { color: #1d1d1f; }
+.auth-feat-icon { font-size: 17px; width: 22px; text-align: center; }
+
+/* Right form panel */
+.auth-form-side { flex: 1; display: flex; align-items: center; justify-content: center; padding: 56px 52px; }
+.auth-form-card { width: 100%; max-width: 340px; }
+.auth-tabs { display: flex; gap: 28px; margin-bottom: 40px; }
+.auth-tab {
+    font-size: 17px; font-weight: 500; color: #666; text-decoration: none;
+    padding-bottom: 8px; border-bottom: 2px solid transparent; transition: all .25s;
+    letter-spacing: -.2px;
+}
+.auth-tab.active { color: #000; border-bottom-color: #007aff; }
+.auth-tab:hover { color: #007aff; }
+
+/* Form elements */
+.auth-form-side .form-group { margin-bottom: 22px; }
+.auth-form-side .form-group label {
+    display: block; font-size: 12px; font-weight: 600; color: #000;
+    margin-bottom: 8px; letter-spacing: .3px;
+}
+.input-icon { position: relative; display: block; }
+.input-icon svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); opacity: .25; pointer-events: none; z-index: 1; }
+.input-icon input {
+    width: 100%; height: 50px; padding: 0 16px 0 44px;
+    background: #f5f5f7; border: 1.5px solid transparent; border-radius: 14px;
+    font-size: 15px; color: #000; outline: none;
+    transition: all .25s ease; font-weight: 400;
+}
+.input-icon input:focus {
+    background: #fff; border-color: #007aff;
+    box-shadow: 0 0 0 4px rgba(0,122,255,.1);
+}
+.input-icon input::placeholder { color: #999; font-weight: 400; }
+
+.auth-form-side .form-error {
+    background: #fff2f4; border-radius: 12px; padding: 12px 16px;
+    font-size: 13px; color: #e53e3e; margin-bottom: 18px;
+    font-weight: 450;
+}
+
+/* Submit */
+.auth-form-side .btn-primary {
+    width: 100%; height: 50px; border: none; border-radius: 14px;
+    background: #007aff; color: #fff; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all .25s ease; margin-top: 4px;
+    letter-spacing: -.1px; box-shadow: 0 2px 8px rgba(0,122,255,.25);
+}
+.auth-form-side .btn-primary:hover {
+    background: #0070e9; transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,122,255,.35);
+}
+.auth-form-side .btn-primary:active { transform: scale(.98); }
+.auth-form-side .btn-primary:disabled {
+    background: #aeaeb2; box-shadow: none; cursor: not-allowed; transform: none;
+}
+
+.auth-form-footer { text-align: center; margin-top: 28px; font-size: 14px; color: #666; font-weight: 400; }
+.auth-form-footer a { color: #007aff; font-weight: 500; text-decoration: none; }
+.auth-form-footer a:hover { text-decoration: underline; }
+
+/* 登录/注册界面字体最高优先级黑色 */
+.auth-page,
+.auth-brand h2,
+.auth-brand-desc,
+.auth-feat,
+.auth-tab,
+.auth-tab.active,
+.auth-form-side .form-group label,
+.input-icon input,
+.input-icon input::placeholder,
+.auth-form-footer,
+.auth-form-footer a {
+    color: #000 !important;
+}
+
+/* Theme Switcher */
+.theme-switcher { position: fixed; top: 20px; right: 20px; z-index: 999; }
+.theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e5e5ea; background: rgba(255,255,255,.7); backdrop-filter: blur(10px); font-size: 16px; cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; }
+.theme-btn:hover { background: #fff; transform: scale(1.05); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.theme-menu { position: absolute; top: 48px; right: 0; background: #fff; border-radius: 14px; box-shadow: 0 4px 24px rgba(0,0,0,.1); padding: 6px 0; min-width: 142px; animation: menuIn .18s ease; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.theme-option { padding: 10px 20px; font-size: 13px; cursor: pointer; transition: background .12s; color: #1d1d1f; font-weight: 450; }
+.theme-option:hover { background: #f5f5f7; color: #007aff; }
+
+.auth-grid, .auth-welcome { display: none; }
+
+@media (max-width: 700px) {
+    .auth-page { padding: 16px; align-items: flex-start; padding-top: 60px; }
+    .auth-container { flex-direction: column; min-height: auto; }
+    .auth-brand { width: 100%; padding: 36px 28px; }
+    .auth-features { flex-direction: row; gap: 20px; }
+    .auth-feat { font-size: 11px; }
+    .auth-brand-desc { margin-bottom: 24px; }
+    .auth-form-side { padding: 28px 28px 40px; }
+}
+
+/* 浏览器 autofill 修复 — 防止白底白字 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #000 !important;
+    caret-color: #000;
+    box-shadow: 0 0 0 30px #f5f5f7 inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}

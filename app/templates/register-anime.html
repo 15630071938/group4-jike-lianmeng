@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 极客联盟 ✿</title>
+    <link rel="stylesheet" href="/static/css/auth-anime.css?v=1">
+    <link rel="prefetch" href="/register">
+    <link rel="prefetch" href="/register-apple">
+    <link rel="prefetch" href="/register-infinite">
+</head>
+<body>
+
+<!-- ═══ Sakura Petals ═══ -->
+<div class="anime-petals" id="petals"></div>
+
+<!-- ═══ Floating Sparkles ═══ -->
+<div id="sparkles"></div>
+
+<!-- ═══ Edge Mascot Peek Containers ═══ -->
+<div class="anime-mascot anime-mascot-top" id="mascotTop" data-edge="top" style="--bubble-text:'诶嘿~';">
+    <img src="/static/1.png" alt="mascot">
+</div>
+<div class="anime-mascot anime-mascot-bottom" id="mascotBottom" data-edge="bottom" style="--bubble-text:'欢迎新人！';">
+    <img src="/static/1.png" alt="mascot">
+</div>
+<div class="anime-mascot anime-mascot-left" id="mascotLeft" data-edge="left" style="--bubble-text:'来啦来啦~';">
+    <img src="/static/1.png" alt="mascot">
+</div>
+<div class="anime-mascot anime-mascot-right" id="mascotRight" data-edge="right" style="--bubble-text:'这边这边！';">
+    <img src="/static/1.png" alt="mascot">
+</div>
+<div class="anime-mascot anime-mascot-tl" id="mascotTL" data-edge="tl">
+    <img src="/static/1.png" alt="mascot">
+</div>
+<div class="anime-mascot anime-mascot-tr" id="mascotTR" data-edge="tr">
+    <img src="/static/1.png" alt="mascot">
+</div>
+<div class="anime-mascot anime-mascot-bl" id="mascotBL" data-edge="bl">
+    <img src="/static/1.png" alt="mascot">
+</div>
+<div class="anime-mascot anime-mascot-br" id="mascotBR" data-edge="br">
+    <img src="/static/1.png" alt="mascot">
+</div>
+
+<!-- ═══ Theme Switcher ═══ -->
+<a href="/" class="back-home">← 首页</a>
+<div class="theme-switcher">
+    <button class="theme-btn" id="themeBtn" title="切换风格">🎨</button>
+    <div class="theme-menu" id="themeMenu" style="display:none">
+        <div class="theme-option" onclick="switchTheme('/register-apple')">🍎 Apple 风格</div>
+        <div class="theme-option" onclick="switchTheme('/register')">🌙 星空</div>
+        <div class="theme-option" onclick="switchTheme('/register-anime')">🌸 二次元 (当前)</div>
+        <div class="theme-option" onclick="switchTheme('/register-infinite')">♾️ 无限网格</div>
+    </div>
+</div>
+
+<!-- ═══ Register Card ═══ -->
+<div class="anime-page" id="animePage">
+    <div class="anime-card-wrap">
+        <div class="anime-card">
+            <!-- Header -->
+            <div class="anime-card-header">
+                <div class="anime-mascot-icon">
+                    <img src="/static/1.png" alt="mascot">
+                </div>
+                <h1>极客联盟</h1>
+                <p class="anime-subtitle">✦ 创建账号，加入我们 ✦</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="anime-tabs">
+                <a href="/login-anime" class="anime-tab">登录</a>
+                <a href="/register-anime" class="anime-tab active">注册</a>
+            </div>
+
+            <!-- Form -->
+            <form class="anime-form" id="registerForm" autocomplete="off">
+                <div class="form-group">
+                    <label>昵称</label>
+                    <div class="anime-input-wrap">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg>
+                        <input type="text" id="displayName" placeholder="你的昵称" maxlength="64" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>账号</label>
+                    <div class="anime-input-wrap">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg>
+                        <input type="text" id="username" placeholder="手机号或邮箱" autocomplete="username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <div class="anime-input-wrap">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                        <input type="password" id="password" placeholder="至少6位密码" minlength="6" maxlength="64" autocomplete="new-password" required>
+                    </div>
+                </div>
+                <div id="registerError" class="anime-error"></div>
+                <button type="submit" class="anime-btn" id="registerBtn">注 册</button>
+            </form>
+
+            <div class="anime-footer">
+                已有账号？<a href="/login-anime">立即登录 ✧</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Scripts ═══ -->
+<script>
+// ═══ Sakura Petal Generator ═══
+(function(){
+    var container = document.getElementById('petals');
+    var count = 25;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < count; i++) {
+        var petal = document.createElement('div');
+        petal.className = 'anime-petal';
+        petal.style.setProperty('--petal-x', (Math.random() * 94 + 2) + '%');
+        petal.style.setProperty('--fall-dur', (Math.random() * 7 + 6) + 's');
+        petal.style.setProperty('--fall-delay', (Math.random() * 10) + 's');
+        petal.style.setProperty('--petal-rot', (Math.random() * 360) + 'deg');
+        petal.style.setProperty('--petal-scale', (Math.random() * 0.5 + 0.6));
+        frag.appendChild(petal);
+    }
+    container.appendChild(frag);
+})();
+
+// ═══ Sparkle Generator ═══
+(function(){
+    var container = document.getElementById('sparkles');
+    var emojis = ['✨','🌸','💮','🎀','💖','⭐','🌷','🩷','✧','❀'];
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 15; i++) {
+        var sp = document.createElement('span');
+        sp.className = 'anime-sparkle';
+        sp.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        sp.style.setProperty('--sp-x', (Math.random() * 90 + 5) + '%');
+        sp.style.setProperty('--sp-y', (Math.random() * 85 + 5) + '%');
+        sp.style.setProperty('--sp-dur', (Math.random() * 3 + 2.5) + 's');
+        sp.style.setProperty('--sp-delay', (Math.random() * 5) + 's');
+        sp.style.setProperty('--sp-size', (Math.random() * 12 + 12) + 'px');
+        frag.appendChild(sp);
+    }
+    container.appendChild(frag);
+})();
+
+// ═══ Password Toggle ═══
+(function(){
+    var pw = document.getElementById('password');
+    if (!pw) return;
+    var btn = document.createElement('button');
+    btn.className = 'anime-pwd-toggle'; btn.tabIndex = -1; btn.type = 'button';
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    pw.parentNode.appendChild(btn);
+    btn.addEventListener('click', function(){
+        var show = pw.type === 'password';
+        pw.type = show ? 'text' : 'password';
+        btn.innerHTML = show
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    });
+})();
+
+// ═══ Register Form ═══
+var API = {
+    post: async function(url, data) {
+        var r = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        var b = await r.json().catch(function(){ return {}; });
+        if (!r.ok) throw new Error(b.detail ? (b.detail.message || b.message) : '请求失败');
+        return b;
+    }
+};
+
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var err = document.getElementById('registerError');
+    err.style.display = 'none';
+    var btn = document.getElementById('registerBtn');
+    btn.textContent = '注册中...'; btn.disabled = true;
+    try {
+        await API.post('/api/auth/register', {
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+            display_name: document.getElementById('displayName').value.trim(),
+        });
+        location.href = '/login-anime?registered=1';
+    } catch(er) {
+        err.textContent = er.message;
+        err.style.display = 'block';
+    } finally {
+        btn.textContent = '注 册';
+        btn.disabled = false;
+    }
+});
+
+// ═══ Edge Mascot Peek — Mouse Proximity ═══
+(function(){
+    var EDGE_THRESHOLD = 130;
+    var mascots = document.querySelectorAll('.anime-mascot');
+    var winW = window.innerWidth;
+    var winH = window.innerHeight;
+
+    window.addEventListener('resize', function(){
+        winW = window.innerWidth;
+        winH = window.innerHeight;
+    });
+
+    document.addEventListener('mousemove', function(e) {
+        var mx = e.clientX, my = e.clientY;
+        var nearTop = my < EDGE_THRESHOLD;
+        var nearBottom = my > winH - EDGE_THRESHOLD;
+        var nearLeft = mx < EDGE_THRESHOLD;
+        var nearRight = mx > winW - EDGE_THRESHOLD;
+        var cornerThreshold = EDGE_THRESHOLD;
+        var nearTL = nearTop && nearLeft && mx < cornerThreshold && my < cornerThreshold;
+        var nearTR = nearTop && nearRight && mx > winW - cornerThreshold && my < cornerThreshold;
+        var nearBL = nearBottom && nearLeft && mx < cornerThreshold && my > winH - cornerThreshold;
+        var nearBR = nearBottom && nearRight && mx > winW - cornerThreshold && my > winH - cornerThreshold;
+
+        document.getElementById('mascotTop').classList.toggle('peek', nearTop && !nearTL && !nearTR);
+        document.getElementById('mascotBottom').classList.toggle('peek', nearBottom && !nearBL && !nearBR);
+        document.getElementById('mascotLeft').classList.toggle('peek', nearLeft && !nearTL && !nearBL);
+        document.getElementById('mascotRight').classList.toggle('peek', nearRight && !nearTR && !nearBR);
+        document.getElementById('mascotTL').classList.toggle('peek', nearTL);
+        document.getElementById('mascotTR').classList.toggle('peek', nearTR);
+        document.getElementById('mascotBL').classList.toggle('peek', nearBL);
+        document.getElementById('mascotBR').classList.toggle('peek', nearBR);
+    });
+
+    document.addEventListener('mouseleave', function(){
+        mascots.forEach(function(m){ m.classList.remove('peek'); });
+    });
+})();
+
+// ═══ Card Tilt ═══
+(function(){
+    var card = document.querySelector('.anime-card');
+    if (!card) return;
+    var mx = 0.5, my = 0.5;
+    document.addEventListener('mousemove', function(e){
+        mx = e.clientX / window.innerWidth;
+        my = e.clientY / window.innerHeight;
+    });
+    function tilt(){
+        if (card) {
+            var rx = (my - 0.5) * -4;
+            var ry = (mx - 0.5) * 4;
+            card.style.transform = 'perspective(600px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        }
+        requestAnimationFrame(tilt);
+    }
+    requestAnimationFrame(tilt);
+})();
+
+// ═══ Theme Switcher ═══
+function switchTheme(url) {
+    var w = document.createElement('div');
+    w.className = 'theme-wipe';
+    document.body.appendChild(w);
+    setTimeout(function(){ location.href = url; }, 400);
+}
+
+document.getElementById('themeBtn').addEventListener('click', function(e){
+    e.stopPropagation();
+    var m = document.getElementById('themeMenu');
+    m.style.display = m.style.display === 'none' ? 'block' : 'none';
+});
+document.addEventListener('click', function(){
+    document.getElementById('themeMenu').style.display = 'none';
+});
+</script>
+
+</body>
+</html>

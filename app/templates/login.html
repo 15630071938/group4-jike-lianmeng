@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}登录 - 极客联盟{% endblock %}
+{% block body %}
+<link rel="prefetch" href="/static/css/auth-mercury.css?v=5">
+<link rel="prefetch" href="/">
+<link rel="prefetch" href="/login-anime">
+<a href="/" class="back-home">← 首页</a>
+<div class="theme-switcher">
+    <button class="theme-btn" id="themeBtn" title="切换风格">&#x1F3A8;</button>
+    <div class="theme-menu" id="themeMenu" style="display:none">
+        <div class="theme-option" onclick="switchTheme('/login-apple')">🍎 Apple 风格</div>
+        <div class="theme-option" onclick="switchTheme('/login')">🌙 星空</div>
+        <div class="theme-option" onclick="switchTheme('/login-anime')">🌸 二次元</div>
+        <div class="theme-option" onclick="switchTheme('/login-infinite')">♾️ 无限网格</div>
+    </div>
+</div>
+<script>
+function switchTheme(url){var w=document.createElement('div');w.className='theme-wipe';document.body.appendChild(w);setTimeout(function(){location.href=url;},350);}
+document.getElementById('themeBtn').addEventListener('click',function(e){e.stopPropagation();var m=document.getElementById('themeMenu');m.style.display=m.style.display==='none'?'block':'none';});
+document.addEventListener('click',function(){document.getElementById('themeMenu').style.display='none';});
+</script>
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-brand">
+            <div class="auth-brand-inner">
+                <div class="auth-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+                <h2>极客联盟</h2>
+                <p class="auth-brand-desc">轻量团队即时沟通工具，让协作更高效。</p>
+                <div class="auth-features">
+                    <div class="auth-feat"><span class="auth-feat-icon">&#x1F4AC;</span> 实时消息，毫秒必达</div>
+                    <div class="auth-feat"><span class="auth-feat-icon">&#x1F465;</span> 团队房间，高效协作</div>
+                    <div class="auth-feat"><span class="auth-feat-icon">&#x1F4CE;</span> 文件图片，一键分享</div>
+                </div>
+            </div>
+        </div>
+        <div class="auth-form-side">
+            <div class="auth-form-card">
+                <div class="auth-tabs"><a href="/login-apple" class="auth-tab active">登录</a><a href="/register-apple" class="auth-tab">注册</a></div>
+                <form id="loginForm">
+                    <div class="form-group"><label>账号</label><div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg><input type="text" id="username" placeholder="手机号或邮箱" autocomplete="username" required></div></div>
+                    <div class="form-group"><label>密码</label><div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg><input type="password" id="password" placeholder="输入密码" autocomplete="current-password" required></div></div>
+                    <div id="loginError" class="form-error" style="display:none"></div>
+                    <button type="submit" class="btn-primary" id="loginBtn">登录</button>
+                </form>
+                <div class="auth-form-footer">还没有账号？<a href="/register-apple">立即注册</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/static/js/auth.js"></script>
+{% endblock %}

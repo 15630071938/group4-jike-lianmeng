@@ -1,0 +1,151 @@
+/* Auth — Clean text-based form on grid background */
+#gridCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+.auth-page {
+    background: transparent; color: #222;
+    font-family: -apple-system, "PingFang SC", sans-serif;
+    height: 100vh; width: 100vw; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; position: relative;
+}
+.auth-page * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+.auth-vignette { display: none; }
+
+/* Form — no card, pure text on background */
+.auth-container {
+    position: relative; z-index: 10; width: 380px; max-width: 90vw;
+    padding: 0;
+    background: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    animation: fadeIn .4s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.auth-container::before,
+.auth-container::after { display: none; }
+.auth-container > * { position: relative; z-index: 1; }
+.auth-brand { display: none; }
+
+/* Centered brand header */
+.brand-title {
+    font-weight: 700; font-size: 34px; line-height: 1.2; letter-spacing: 2px;
+    margin: 0 0 8px 0; color: #1a1a1a; text-align: center;
+}
+.brand-subtitle {
+    font-weight: 400; font-size: 16px; color: rgba(0,0,0,.35);
+    margin: 0 0 36px 0; text-align: center; letter-spacing: 1px;
+}
+
+/* Tabs */
+.auth-tabs { display: flex; gap: 20px; margin-bottom: 28px; justify-content: center; }
+.auth-tab {
+    font-size: 14px; color: rgba(0,0,0,.3); text-decoration: none;
+    font-weight: 500; padding-bottom: 6px; border-bottom: 2px solid transparent;
+    transition: all .2s;
+}
+.auth-tab.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+.auth-tab:hover { color: #555; }
+
+/* Form */
+.auth-container .form-group { margin-bottom: 18px; }
+.auth-container label {
+    display: none;
+}
+.input-icon { position: relative; }
+.input-icon svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: .2; color: #333; transition: opacity .25s; }
+.input-icon:has(input:not(:placeholder-shown)) svg { opacity: 0; }
+/* pwd-toggle button is NOT an SVG — keep it always visible */
+.input-icon .pwd-toggle { opacity: .45 !important; color: #1a1a1a !important; }
+.input-icon .pwd-toggle:hover { opacity: .75 !important; }
+.input-icon input {
+    width: 100%; height: 48px; padding: 0 14px 0 38px !important;
+    background: rgba(255,255,255,.35) !important;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(0,0,0,.08) !important;
+    border-radius: 10px !important; color: #1a1a1a !important;
+    font-size: 14px !important; outline: none; font-weight: 400;
+    transition: all .25s ease;
+}
+.input-icon input::placeholder { color: rgba(0,0,0,.2); }
+.input-icon input:focus {
+    background: rgba(255,255,255,.5) !important;
+    border-color: rgba(0,0,0,.18) !important;
+    box-shadow: 0 0 0 3px rgba(0,0,0,.03) !important;
+}
+/* After user types — keep visible box, slightly different style */
+.input-icon input:not(:placeholder-shown) {
+    background: rgba(255,255,255,.2) !important;
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(0,0,0,.1) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+.input-icon input:not(:placeholder-shown):focus {
+    background: rgba(255,255,255,.4) !important;
+    border-color: rgba(0,0,0,.2) !important;
+    box-shadow: 0 0 0 3px rgba(0,0,0,.03) !important;
+}
+
+/* Button */
+.auth-container .btn-primary {
+    display: block; width: 100%; margin-top: 28px;
+    background: rgba(255,255,255,.4);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: #1a1a1a; border: 1px solid rgba(0,0,0,.1); padding: 14px 20px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    border-radius: 10px; transition: all .2s;
+    letter-spacing: 1px;
+}
+.auth-container .btn-primary:hover { background: rgba(255,255,255,.65); border-color: rgba(0,0,0,.18); transform: translateY(-1px); }
+.auth-container .btn-primary:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.mercury-drop { display: none; }
+
+/* Footer */
+.auth-form-footer { margin-top: 24px; text-align: center; }
+.auth-form-footer a {
+    font-size: 13px; color: rgba(0,0,0,.3); text-decoration: none; transition: color .2s;
+}
+.auth-form-footer a:hover { color: #1a1a1a; }
+
+/* Error */
+.auth-container .form-error {
+    background: rgba(220,38,38,.06); border: 1px solid rgba(220,38,38,.12);
+    color: #c53030; border-radius: 8px; padding: 10px 14px; font-size: 12px; margin-bottom: 12px;
+}
+
+/* Theme switcher */
+.theme-switcher { position: fixed; top: 20px; right: 20px; z-index: 999; }
+.theme-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.08); background: rgba(255,255,255,.5);
+    color: rgba(0,0,0,.4); font-size: 16px; cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(8px);
+}
+.theme-btn:hover { background: rgba(255,255,255,.8); color: #1a1a1a; }
+.theme-menu {
+    position: absolute; top: 48px; right: 0; background: rgba(255,255,255,.92);
+    border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,.08); padding: 6px 0;
+    min-width: 142px; animation: menuIn .18s ease;
+    border: 1px solid rgba(0,0,0,.06); backdrop-filter: blur(16px);
+}
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+.theme-option { padding: 10px 20px; font-size: 13px; cursor: pointer; transition: all .12s; color: rgba(0,0,0,.45); }
+.theme-option:hover { background: rgba(0,0,0,.04); color: #1a1a1a; }
+
+/* Theme wipe */
+.theme-wipe {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999;
+    background: #fff; pointer-events: none;
+    animation: wipeIn .4s cubic-bezier(.7,0,.3,1) forwards;
+}
+@keyframes wipeIn {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(0); }
+}
+
+.pwd-toggle { position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;opacity:.45;padding:4px;color:#1a1a1a;z-index:2;transition:opacity .2s; }
+.pwd-toggle:hover { opacity:.75; }
+
+@media (max-width: 500px) { .auth-container { padding: 36px 28px; } .auth-container h1 { font-size: 24px; } }
